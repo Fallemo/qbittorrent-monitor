@@ -70,7 +70,12 @@ then fetch on its own.
 ## Privacy
 
 The address, username and password of your server are stored in `chrome.storage.local` on your machine,
-**unencrypted** (like any extension setting). Use a dedicated qBittorrent account if that matters to you.
+**unencrypted** (like any extension setting). qBittorrent has a single WebUI account, so if you'd rather not store the
+password at all, enable *Bypass authentication for clients in whitelisted IP subnets* in qBittorrent's Web UI options,
+add your computer's IP (e.g. `192.168.1.50/32`) and leave the password empty in the extension.
+
+If the password is wrong, the extension stops after the first failed login instead of retrying on every refresh
+(qBittorrent bans an IP after a few failed logins). It tries again once you save the settings.
 Nothing is sent anywhere except to your qBittorrent server.
 
 ## Limitations
@@ -82,6 +87,10 @@ Nothing is sent anywhere except to your qBittorrent server.
 
 ## Version history
 
+- **1.1** – a wrong password no longer makes the extension retry on every refresh (which got the IP banned by
+  qBittorrent), and the popup / badge tooltip say why it stopped; ⚙ works before the first setup; **Send to
+  qBittorrent** on selected text picks the magnet link / URL out of the selection; the first login after saving the
+  settings is no longer rejected by CSRF protection
 - **1.0** – first version
 
 ## License

@@ -14,7 +14,7 @@ function ensureAlarm() { chrome.alarms.create('poll', { periodInMinutes: 0.5 });
 
 chrome.runtime.onInstalled.addListener(() => { menu(); ensureAlarm(); poll(); });
 chrome.runtime.onStartup.addListener(() => { menu(); ensureAlarm(); poll(); });
-chrome.storage.onChanged.addListener(c => { if (c.url) poll(); }); // settings saved -> refresh badge now
+chrome.storage.onChanged.addListener(c => { if (c.url || c.user || c.pass || c.authFail) poll(); }); // settings saved -> refresh badge now
 chrome.storage.onChanged.addListener(c => { if (c.lang) menu(); });
 chrome.alarms.onAlarm.addListener(a => a.name === 'poll' && poll());
 
@@ -26,12 +26,13 @@ const torrentName = u => {
 
 // Download a .torrent with the browser's cookies (works for private/login-only links) so we can
 // upload the file itself; the server fetching the URL fails silently in those cases.
-// Needs host permission for that site: granted on the fly when a user gesture (context menu) allows it.
+// Only for sites we already have host permission for (e.g. the qBittorrent server itself); the page's
+// content script covers the rest.
 async function fetchTorrent(url) {
   if (!/^https?:/i.test(url)) return null;
   try {
     const o = new URL(url), origins = [`${o.protocol}//${o.hostname}/*`];
-    if (!(await chrome.permissions.contains({ origins })) && !(await chrome.permissions.request({ origins }))) return null;
+    if (!(await chrome.permissions.contains({ origins }))) return null;
     const r = await fetch(url, { credentials: 'include' });
     if (!r.ok) return null;
     const b = await r.blob();
@@ -59,8 +60,12 @@ const toFile = (b64, name) =>
   new File([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], name, { type: 'application/x-bittorrent' });
 
 chrome.contextMenus.onClicked.addListener(async (i, tab) => {
-  const url = (i.linkUrl || i.selectionText || '').trim();
-  if (!url) return;
+  const url = i.linkUrl || (i.selectionText || '').match(/magnet:\?\S+|https?:\/\/\S+/i)?.[0];
+  if (!url) {
+    const t = await loadT();
+    chrome.notifications.create({ type: 'basic', iconUrl: ICON, title: t('addFail'), message: t('noLinkSel') });
+    return;
+  }
   let file = null;
   if (/^https?:/i.test(url) && tab?.id >= 0) {
     // ask the page's content script to download it (page cookies/login, no extra permission)
@@ -101,8 +106,10 @@ async function poll() {
         .forEach(x => chrome.notifications.create({ type: 'basic', iconUrl: ICON, title: t('doneTitle'), message: x.name }));
     }
     await chrome.storage.session.set({ done: now });
-  } catch {
+  } catch (e) {
     chrome.action.setBadgeBackgroundColor({ color: '#dc2626' });
     chrome.action.setBadgeText({ text: '!' });
+    const t = await loadT();
+    chrome.action.setTitle({ title: e.code === 'login' ? t('authStopped') : e.code === 'ban' ? t('o_failBan') : `${t('connErr')}: ${e.message}` });
   }
 }

@@ -17,7 +17,6 @@ const stopped = x => x.state.startsWith('stopped');
 document.querySelectorAll('[data-i]').forEach(e => { e.textContent = t(e.dataset.i); });
 document.querySelectorAll('[data-p]').forEach(e => { e.placeholder = t(e.dataset.p); });
 document.querySelectorAll('[data-t]').forEach(e => { e.title = t(e.dataset.t); });
-$('#gear').onclick = () => chrome.runtime.openOptionsPage();
 
 let T = {}, S = {}, rid = 0, timer;
 let filter = 'all', key = 'added_on', dir = -1, q = '';
@@ -270,7 +269,7 @@ async function tick() {
     chrome.action.setBadgeText({ text: total ? String(total) : '' });
     if (open) loadTab();
   } catch (e) {
-    $('#err').textContent = `${t('connErr')}: ${e.message}`; $('#err').hidden = false;
+    $('#err').textContent = e.code === 'login' ? t('authStopped') : e.code === 'ban' ? t('o_failBan') : `${t('connErr')}: ${e.message}`; $('#err').hidden = false;
     rid = 0;
   }
   timer = setTimeout(tick, cfg.refresh * 1000);

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "qBittorrent Monitor",
-  "version": "1.0",
+  "version": "1.1",
   "author": "Fallen",
   "description": "Monitor and control your qBittorrent (WebUI API v2, v5+) from the toolbar.",
   "permissions": ["storage", "alarms", "declarativeNetRequest", "notifications", "contextMenus"],

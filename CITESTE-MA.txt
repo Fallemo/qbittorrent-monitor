@@ -1,4 +1,4 @@
-qBittorrent Monitor 1.0 – monitorizează și controlează qBittorrent din Google Chrome
+qBittorrent Monitor 1.1 – monitorizează și controlează qBittorrent din Google Chrome
 © 2026 Fallen
 
 Ce face
@@ -44,7 +44,12 @@ Bine de știut
 - Cu fereastra închisă, numărul de pe iconiță și notificările se actualizează
   la 30 de secunde.
 - Parola serverului se păstrează în Chrome, pe calculatorul tău, necriptată.
-  Poți folosi un cont qBittorrent separat pentru extensie.
+  Dacă nu vrei să fie salvată: în qBittorrent (Options → Web UI) bifezi
+  „Bypass authentication for clients in whitelisted IP subnets”, pui IP-ul
+  calculatorului (ex. 192.168.1.50/32) și lași parola goală în extensie.
+- Dacă parola e greșită, extensia se oprește după prima încercare (altfel
+  qBittorrent ar bloca IP-ul calculatorului după câteva login-uri greșite).
+  Pornește din nou când salvezi setările.
 - Dacă scoți extensia (Elimină) din Chrome, se șterg și setările ei. Pentru o
   versiune nouă: înlocuiești fișierele din folder și apeși „Reîncarcă” (↻) pe
   cardul extensiei din chrome://extensions – setările rămân.
@@ -53,6 +58,11 @@ Bine de știut
 
 Istoric versiuni
 ----------------
+1.1 – parolă greșită: extensia nu mai reîncearcă la nesfârșit (evită
+      blocarea IP-ului de către qBittorrent) și spune clar ce s-a întâmplat;
+      ⚙ merge și înainte de configurare; „Trimite la qBittorrent” pe text
+      selectat ia linkul magnet / URL din selecție; primul login după
+      salvarea setărilor nu mai e respins de protecția CSRF.
 1.0 – prima versiune: listă live, control (oprire / pornire / ștergere),
       detalii, adăugare (buton, drag & drop, meniu click dreapta, interceptare
       linkuri), notificări, română + engleză.

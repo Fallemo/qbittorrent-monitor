@@ -28,7 +28,9 @@ const D = {
     o_failLogin: 'Wrong username or password.', o_failCsrf: 'Rejected by server (401). Check the address / CSRF settings.',
     o_failBan: 'Server refused (403) – IP banned after failed logins? Wait and retry.', o_failNet: 'Cannot reach server',
     o_noPerm: 'Permission to access the server was not granted.', o_badUrl: 'Invalid address.',
-    ctxMenu: 'Send to qBittorrent', dropHere: 'Drop to add torrent', asFile: 'file', added: 'Added to qBittorrent', addFail: 'Could not add', doneTitle: 'Download complete'
+    ctxMenu: 'Send to qBittorrent', dropHere: 'Drop to add torrent', asFile: 'file', added: 'Added to qBittorrent', addFail: 'Could not add', doneTitle: 'Download complete',
+    authStopped: 'Login failed – stopped retrying so the server does not ban this IP. Fix the password in Settings.',
+    noLinkSel: 'The selected text has no magnet link or URL.'
   },
   ro: {
     all: 'Toate', downloading: 'Descarcă', completed: 'Finalizate', stopped: 'Oprite', active: 'Active',
@@ -58,7 +60,9 @@ const D = {
     o_failLogin: 'Utilizator sau parolă greșite.', o_failCsrf: 'Respins de server (401). Verifică adresa / setările CSRF.',
     o_failBan: 'Server a refuzat (403) – IP blocat după login-uri greșite? Așteaptă și reîncearcă.', o_failNet: 'Nu pot ajunge la server',
     o_noPerm: 'Permisiunea de acces la server nu a fost acordată.', o_badUrl: 'Adresă invalidă.',
-    ctxMenu: 'Trimite la qBittorrent', dropHere: 'Lasă aici ca să adaugi torrentul', asFile: 'fișier', added: 'Adăugat în qBittorrent', addFail: 'Nu am putut adăuga', doneTitle: 'Descărcare finalizată'
+    ctxMenu: 'Trimite la qBittorrent', dropHere: 'Lasă aici ca să adaugi torrentul', asFile: 'fișier', added: 'Adăugat în qBittorrent', addFail: 'Nu am putut adăuga', doneTitle: 'Descărcare finalizată',
+    authStopped: 'Login eșuat – m-am oprit din reîncercat ca serverul să nu blocheze IP-ul. Corectează parola în Setări.',
+    noLinkSel: 'Textul selectat nu conține un link magnet sau un URL.'
   }
 };
 

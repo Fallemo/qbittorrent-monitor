@@ -1,6 +1,7 @@
 import { getCfg } from './api.js';
 import { loadT } from './i18n.js';
 
+document.querySelector('#gear').onclick = () => chrome.runtime.openOptionsPage();
 const cfg = await getCfg();
 if (cfg.url) {
   await import('./main.js');

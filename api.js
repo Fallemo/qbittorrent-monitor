@@ -1,4 +1,4 @@
-const DEF = { url: '', user: '', pass: '', lang: 'auto', refresh: 2, intercept: true, notify: true };
+const DEF = { url: '', user: '', pass: '', lang: 'auto', refresh: 2, intercept: true, notify: true, authFail: '' };
 
 export const getCfg = () => chrome.storage.local.get(DEF);
 export const baseOf = c => c.url.trim().replace(/\/+$/, '');
@@ -28,15 +28,21 @@ const raw = (cfg, path, body) => fetch(baseOf(cfg) + '/api/v2/' + path, {
 });
 const httpErr = r => Object.assign(new Error('HTTP ' + r.status), { status: r.status });
 
+const authErr = code => Object.assign(new Error(code), { code });
+
+// A wrong password must not be retried on every refresh: qBittorrent bans the IP after a few
+// failed logins (default 5 → 1 h). After one failure we stop until the settings are saved again.
 export async function login(cfg) {
   const r = await raw(cfg, 'auth/login', new URLSearchParams({ username: cfg.user, password: cfg.pass }));
+  const fail = r.status === 403 ? 'ban' : r.status === 200 && (await r.text()).trim() !== 'Ok.' ? 'login' : '';
+  if (fail) { await chrome.storage.local.set({ authFail: fail }); throw authErr(fail); }
   if (r.status !== 200) throw httpErr(r);
-  if ((await r.text()).trim() !== 'Ok.') throw Object.assign(new Error('login'), { code: 'login' });
 }
 
 // path may include a query string; body (URLSearchParams/FormData) makes it a POST.
 export async function call(path, body, cfg) {
   cfg ??= await getCfg();
+  if (cfg.authFail) throw authErr(cfg.authFail);
   let r = await raw(cfg, path, body);
   if (r.status === 403) { await login(cfg); r = await raw(cfg, path, body); } // session expired
   if (!r.ok) throw httpErr(r);
