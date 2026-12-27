@@ -87,6 +87,7 @@ Nothing is sent anywhere except to your qBittorrent server.
 
 ## Version history
 
+- **1.2** – login works again with newer qBittorrent versions (5.3), which answer the login request differently
 - **1.1** – a wrong password no longer makes the extension retry on every refresh (which got the IP banned by
   qBittorrent), and the popup / badge tooltip say why it stopped; ⚙ works before the first setup; **Send to
   qBittorrent** on selected text picks the magnet link / URL out of the selection; the first login after saving the

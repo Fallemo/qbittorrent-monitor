@@ -1,4 +1,4 @@
-qBittorrent Monitor 1.1 – monitorizează și controlează qBittorrent din Google Chrome
+qBittorrent Monitor 1.2 – monitorizează și controlează qBittorrent din Google Chrome
 © 2026 Fallen
 
 Ce face
@@ -58,6 +58,7 @@ Bine de știut
 
 Istoric versiuni
 ----------------
+1.2 – login reparat pentru versiunile noi de qBittorrent (5.3).
 1.1 – parolă greșită: extensia nu mai reîncearcă la nesfârșit (evită
       blocarea IP-ului de către qBittorrent) și spune clar ce s-a întâmplat;
       ⚙ merge și înainte de configurare; „Trimite la qBittorrent” pe text
